@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>HUD mockup v9</title>
+<style>
+@font-face{font-family:F1T;src:local("Formula1 Display Regular"),local("Formula1"),url(../config/fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:F1T;src:local("Formula1 Display Bold"),local("Formula1-Bold"),url(../config/fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--panel:rgba(12,14,20,.8);--edge:rgba(255,255,255,.08);--tx:#F2F4F8;--dim:rgba(242,244,248,.62);--faint:rgba(242,244,248,.36);--track:rgba(255,255,255,.12);
+ --red:#E10600;--S:#FF3B30;--M:#FFD500;--I:#34D399;--W:#38A0FF;--team:#FF8000;--g:16px;
+ --enter:cubic-bezier(0,0,.2,1);--prod:cubic-bezier(.2,0,.38,.9);--expr:cubic-bezier(.4,.14,.3,1)}
+body{min-height:100vh;margin:0;padding:32px;font-family:F1T,sans-serif;color:var(--tx);background:radial-gradient(120% 80% at 70% 20%,#9fb0bb 0,#61705f 45%,#2f342e 100%)}
+.cap{font-size:13px;opacity:.85;margin:0 0 12px;max-width:620px}
+.ctl{display:flex;gap:8px;margin-bottom:16px}.ctl button{font:600 12px F1T;letter-spacing:.08em;background:rgba(0,0,0,.45);color:#fff;border:1px solid var(--edge);padding:6px 10px;cursor:pointer}
+.hud{width:352px;display:flex;flex-direction:column;gap:8px}
+.p{background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.45);border-radius:2px;overflow:hidden;animation:in 240ms var(--enter) backwards}
+@keyframes in{from{opacity:0;transform:translateX(-12px)}}
+.p:nth-child(2){animation-delay:60ms}.p:nth-child(3){animation-delay:120ms}.p:nth-child(4){animation-delay:180ms}
+.lbl{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+/* header: brand row + 4 equal cells */
+.hd{display:flex;align-items:center;gap:10px;height:36px;padding:0 var(--g)}
+.mark{font:italic 700 20px F1T;color:var(--red);letter-spacing:-.02em}
+.hd .lbl{margin-left:auto}
+.wx{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--edge)}
+.wx>div{padding:8px 0 10px var(--g)}.wx>div+div{border-left:1px solid var(--edge);padding-left:12px}
+.wx b{display:block;font-size:17px;font-weight:700;margin-top:2px;line-height:1.1}
+.wx b small{font-size:12px;color:var(--faint);font-weight:400}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--W);margin-right:6px;vertical-align:middle;animation:ring 1.6s var(--prod) infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(56,160,255,.6)}70%,100%{box-shadow:0 0 0 6px rgba(56,160,255,0)}}
+/* card */
+.top{display:flex;align-items:center;height:32px;gap:12px;padding-right:var(--g);border-bottom:1px solid var(--edge)}
+.pos{width:40px;height:100%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:rgba(255,255,255,.06)}
+.box .pos{background:var(--red)}
+.nm{font-weight:700;font-size:15px;letter-spacing:.1em;display:flex;align-items:center;gap:8px}.nm:before{content:"";width:3px;height:14px;background:var(--team)}
+.cmp{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ring{width:20px;height:20px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px}
+.hero{position:relative;display:flex;align-items:center;height:60px;padding:0 var(--g)}
+.hero .bg{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform 400ms var(--expr)}
+.box .hero .bg{transform:scaleX(1)}
+.box.flash .hero .bg{animation:pulse 400ms var(--expr) 2}@keyframes pulse{50%{filter:brightness(1.5)}}
+.call{position:relative;font-weight:700;font-size:32px;letter-spacing:.03em;line-height:1}.call em{font-style:normal;color:var(--M)}
+.fit{position:relative;margin-left:auto;text-align:right}.fit b{display:block;font-size:17px;letter-spacing:.08em;margin-top:2px}
+.box .fit .lbl{color:rgba(255,255,255,.8)}
+/* body: 2 equal-height columns on the 16px grid */
+.body{display:grid;grid-template-columns:112px 1fr;border-top:1px solid var(--edge)}
+.tyre{padding:10px 12px 12px var(--g);border-right:1px solid var(--edge);display:flex;flex-direction:column}
+.carw{position:relative;height:84px;margin:6px 0 8px;display:flex;justify-content:center}
+.carw svg{height:84px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.cp{position:absolute;font-size:11px;font-variant-numeric:tabular-nums}.a{left:0;top:16px}.b{right:0;top:16px}.c{left:0;bottom:12px}.d{right:0;bottom:12px}
+.scale i{display:block;height:3px;background:linear-gradient(90deg,#34D399,#FFD500 50%,#FF3B30)}
+.right{display:grid;grid-template-rows:1fr auto}
+.ers{padding:10px var(--g) 0 12px}
+.ers .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.ers .row b{font-size:17px;font-weight:700}
+.bolt{color:var(--M);margin-right:4px}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;height:16px;padding-left:3px}
+.cells i{background:var(--track);transform:skewX(-18deg)}.cells i.on{background:var(--tx);box-shadow:0 0 6px rgba(242,244,248,.35)}
+.cells.low i.on{background:#FFB020;box-shadow:0 0 6px rgba(255,176,32,.45)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--edge)}
+.meta>div{padding:8px 0 10px 12px}.meta>div+div{border-left:1px solid var(--edge)}
+.meta b{display:block;font-size:17px;font-weight:700;margin-top:2px;line-height:1.1}
+.strip{border-top:1px solid var(--edge);padding:8px var(--g) 12px}
+.sh{display:flex;justify-content:space-between;margin-bottom:14px;font-size:10px;letter-spacing:.12em;color:#FFB020;text-transform:uppercase}.sh .num{color:var(--dim)}
+.laps{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.laps i{position:relative;font-style:normal;font-size:10px;text-align:center;color:var(--faint);padding-bottom:3px;border-bottom:3px solid var(--track)}
+.laps i.done,.laps i.now{border-bottom-color:currentColor}.laps i.now{font-weight:700;background:rgba(255,255,255,.08)}
+.laps i.pit:after{content:"PIT";position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:8px;letter-spacing:.08em;font-weight:700;background:var(--tx);color:#0c0e14;padding:0 3px;line-height:11px}
+.laps i.hot:after{background:var(--red);color:#fff}
+/* radio */
+.radio{border-top:2px solid var(--team)}
+.rh{display:flex;padding:8px var(--g) 0}.rh b{margin-left:auto;font-size:10px;letter-spacing:.12em;color:var(--I)}
+.rb{display:flex;align-items:center;gap:12px;padding:4px var(--g) 12px}
+.wave{display:flex;gap:2px;align-items:center;height:18px}.wave i{width:2px;height:6px;background:var(--team);animation:w 900ms var(--prod) infinite}@keyframes w{50%{height:18px}}
+.rb p{margin:0;font-size:13px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<p class="cap">v9 — recomposed on one 16 px grid: every text edge lines up, equal-width header cells, the card body split into two equal-height columns (tyre graphic | power + telemetry) with hairline dividers instead of boxes-in-boxes, track name shown once.</p>
+<div class="ctl"><button onclick="location.reload()">REPLAY BUILD</button></div>
+<div class="hud">
+ <section class="p">
+  <div class="hd"><span class="mark">F1</span><span style="font-weight:700;letter-spacing:.1em;font-size:13px">CLASH</span><span class="lbl">Montreal · Series 5</span></div>
+  <div class="wx"><div><span class="lbl">Lap</span><b class="num">4<small> / 8</small></b></div><div><span class="lbl">Rain</span><b class="num" style="color:var(--W)">31%</b></div><div><span class="lbl">Track</span><b class="num">22°</b></div><div><span class="lbl">Rain in</span><b class="num"><span class="dot"></span>0:14</b></div></div>
+ </section>
+ 
+ <section class="p card box" id="L">
+  <header class="top"><div class="pos num">11</div><span class="nm">LEFT</span><span class="cmp"><span class="ring" style="--c:#F2F4F8">H</span><span class="lbl">HARD · L4</span></span></header>
+  <div class="hero"><div class="bg"></div><div class="call">BOX BOX</div><div class="fit"><span class="lbl">Fit</span><b style="color:#fff">WET</b></div></div>
+  <div class="body">
+   <div class="tyre">
+    <span class="lbl">Tyre</span>
+    <div class="carw">
+     <b class="cp a" style="color:#FF3B30">11</b><b class="cp b" style="color:#FF3B30">11</b>
+     <svg viewBox="0 0 48 96"><rect x="19" y="2" width="10" height="6" rx="1" fill="#FF8000"/><rect x="7" y="7" width="34" height="4" rx="1" fill="#FF8000"/>
+      <path d="M21 11h6l2 24 4 10v26l-5 12h-8l-5-12V45l4-10z" fill="#FF8000"/><ellipse cx="24" cy="55" rx="4" ry="6" fill="#0c0e14"/>
+      <rect x="6" y="84" width="36" height="7" rx="1" fill="#FF8000"/>
+      <rect x="3" y="18" width="8" height="16" rx="2" fill="#FF3B30"/><rect x="37" y="18" width="8" height="16" rx="2" fill="#FF3B30"/>
+      <rect x="2" y="64" width="9" height="18" rx="2" fill="#FF3B30"/><rect x="37" y="64" width="9" height="18" rx="2" fill="#FF3B30"/></svg>
+     <b class="cp c" style="color:#FF3B30">11</b><b class="cp d" style="color:#FF3B30">11</b>
+    </div>
+    <div class="scale"><i></i></div>
+   </div>
+   <div class="right">
+    <div class="ers"><div class="row"><span class="lbl"><span class="bolt">⚡</span>Power</span><b class="num">20</b></div><div class="cells low"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    <div class="meta"><div><span class="lbl">Wear</span><b class="num" style="color:#FF3B30">11%</b></div><div><span class="lbl">Stint</span><b class="num">4/4</b></div><div><span class="lbl">Pit</span><b class="num" style="color:var(--S)">L4</b></div></div>
+   </div>
+  </div>
+  <div class="strip"><div class="sh"><span>Strategy</span><span class="num">Lap 4 / 8</span></div><div class="laps"><i class="done" style=color:#F2F4F8>1</i><i class="done" style=color:#F2F4F8>2</i><i class="done" style=color:#F2F4F8>3</i><i class="now pit hot" style=color:#F2F4F8>4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i></div></div>
+ </section>
+ 
+ <section class="p card plan" id="R">
+  <header class="top"><div class="pos num">7</div><span class="nm">RIGHT</span><span class="cmp"><span class="ring" style="--c:#FFD500">M</span><span class="lbl">MEDIUM · L4</span></span></header>
+  <div class="hero"><div class="bg"></div><div class="call">PIT <em>LAP 5</em></div><div class="fit"><span class="lbl">Fit</span><b style="color:var(--tx)">HARD</b></div></div>
+  <div class="body">
+   <div class="tyre">
+    <span class="lbl">Tyre</span>
+    <div class="carw">
+     <b class="cp a" style="color:#FFD500">45</b><b class="cp b" style="color:#FFD500">45</b>
+     <svg viewBox="0 0 48 96"><rect x="19" y="2" width="10" height="6" rx="1" fill="#FF8000"/><rect x="7" y="7" width="34" height="4" rx="1" fill="#FF8000"/>
+      <path d="M21 11h6l2 24 4 10v26l-5 12h-8l-5-12V45l4-10z" fill="#FF8000"/><ellipse cx="24" cy="55" rx="4" ry="6" fill="#0c0e14"/>
+      <rect x="6" y="84" width="36" height="7" rx="1" fill="#FF8000"/>
+      <rect x="3" y="18" width="8" height="16" rx="2" fill="#FFD500"/><rect x="37" y="18" width="8" height="16" rx="2" fill="#FFD500"/>
+      <rect x="2" y="64" width="9" height="18" rx="2" fill="#FFD500"/><rect x="37" y="64" width="9" height="18" rx="2" fill="#FFD500"/></svg>
+     <b class="cp c" style="color:#FFD500">45</b><b class="cp d" style="color:#FFD500">45</b>
+    </div>
+    <div class="scale"><i></i></div>
+   </div>
+   <div class="right">
+    <div class="ers"><div class="row"><span class="lbl"><span class="bolt">⚡</span>Power</span><b class="num">37</b></div><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    <div class="meta"><div><span class="lbl">Wear</span><b class="num" style="color:#FFD500">45%</b></div><div><span class="lbl">Stint</span><b class="num">4/5</b></div><div><span class="lbl">Pit</span><b class="num" style="color:var(--M)">L5</b></div></div>
+   </div>
+  </div>
+  <div class="strip"><div class="sh"><span>Strategy</span><span class="num">Lap 4 / 8</span></div><div class="laps"><i class="done" style=color:#FFD500>1</i><i class="done" style=color:#FFD500>2</i><i class="done" style=color:#FFD500>3</i><i class="now" style=color:#FFD500>4</i><i class="pit">5</i><i class="">6</i><i class="">7</i><i class="">8</i></div></div>
+ </section>
+ <section class="p radio"><div class="rh"><span class="lbl">Team radio · Left</span><b>CHARGING</b></div>
+  <div class="rb"><div class="wave"><i></i><i style="animation-delay:120ms"></i><i style="animation-delay:300ms"></i><i style="animation-delay:200ms"></i><i style="animation-delay:420ms"></i></div><p>"Rain in fourteen seconds. Box, box — wets."</p></div></section>
+</div>
+<script>setTimeout(()=>document.getElementById('L').classList.add('flash'),500)</script>
+</body></html>

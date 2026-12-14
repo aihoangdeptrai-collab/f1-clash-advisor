@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+CLAUDE-HANDOFF.md
+HUD-PORT-BRIEF.md
+before.png
+/hud-mockup*.html
+config/tires/
+F1 Clash Advisor.app/
+!uv.lock
